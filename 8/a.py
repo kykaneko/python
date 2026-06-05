@@ -1,32 +1,25 @@
-import random
-def dylar():
-    card=['A',2,3,4,5,6,7,8,9,10,10,10,10]
-    dylar1=[]
+def cal(card):
     p=0
-    while(1):
-        a=random.choice(card)
-        i=0
-        flag=0
-        while(i<len(dylar1)):
-            if(dylar1[i]=='A' and p>21):
-                flag=1
-                j=i
-            i+=1
-        if(a=='A'):
-            p+=11
-            dylar1.append('A')        
-        elif(flag==1):
-            p-=10
-            dylar1[j]=1
-        elif(p>17 and flag==0):
-            break
-        else:
-            p+=a
-            dylar1.append(a)
-
+    i=len(card)-1
+    while(i>=0):
+        if(card[i]=='A'):
+            flag=1
+            j=i
+        i-=1
+    i=0    
+    while(i<len(card)):
         
-    return (p,dylar1)
+            
+        if(card[i]=='A'):
+            p+=11
+            i+=1      
+        else:
+            p+=card[i]
+            i+=1
+    if(flag==1 and p>21):
+        p-=10
+        i+=1
+    return (p)
 
-
-for i in range(30):
-    print(dylar())
+card=[ 4,2,'A' ]
+print(cal(card))
