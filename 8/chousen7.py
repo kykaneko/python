@@ -58,7 +58,7 @@ def cal(card):
         i+=1
     i=0    
     while(i<len(card)):
-        if(card[i]=='A' and i==j):
+        if(card[i]=='A' ):
             p+=11
             i+=1
         elif(card[i]=='A'):
